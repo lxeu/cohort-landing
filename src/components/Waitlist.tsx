@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { CONTACT_EMAIL, MAILING_ADDRESS } from "../config";
 import { supabase } from "../lib/supabase";
 
@@ -33,12 +33,20 @@ export default function Waitlist() {
   const [email, setEmail] = useState("");
   const [referral, setReferral] = useState("");
   const [consent, setConsent] = useState(false);
+  // Set when they press the button without ticking the box; shows the checkbox in red until they tick it.
+  const [consentMissing, setConsentMissing] = useState(false);
+  const consentRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!supabase || !consent || status === "loading") return;
+    if (!supabase || status === "loading") return;
+    if (!consent) {
+      setConsentMissing(true);
+      consentRef.current?.focus();
+      return;
+    }
 
     const cleaned = email.trim().toLowerCase();
     if (!EMAIL_PATTERN.test(cleaned)) {
@@ -103,7 +111,7 @@ export default function Waitlist() {
           />
           <button
             type="submit"
-            disabled={!consent || status === "loading"}
+            disabled={status === "loading"}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-ink transition hover:bg-white/90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
           >
             {status === "loading" ? "Joining…" : "Join the waitlist"}
@@ -130,13 +138,24 @@ export default function Waitlist() {
             </option>
           ))}
         </select>
-        <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm text-white/80">
+        <label
+          className={`mt-4 flex cursor-pointer items-start gap-3 text-sm transition-colors ${
+            consentMissing ? "text-red-on-dark" : "text-white/80"
+          }`}
+        >
           <input
+            ref={consentRef}
             type="checkbox"
             required
             checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-accent"
+            onChange={(e) => {
+              setConsent(e.target.checked);
+              if (e.target.checked) setConsentMissing(false);
+            }}
+            aria-invalid={consentMissing}
+            className={`mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded-sm accent-accent ${
+              consentMissing ? "outline-2 outline-offset-2 outline-red-on-dark" : ""
+            }`}
           />
           <span>{CONSENT_TEXT}</span>
         </label>

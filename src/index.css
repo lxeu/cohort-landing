@@ -11,6 +11,8 @@
   --color-accent-soft: #e6f3ec;
   --color-blue: #3b6fd8;
   --color-red: #d4553a;
+  /* Lighter red for text on the dark ink card, where --color-red is too dim to read. */
+  --color-red-on-dark: #ff8a73;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
 }
