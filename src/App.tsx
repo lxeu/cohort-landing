@@ -12,47 +12,19 @@ function Logo() {
   );
 }
 
-// Links to other sites open in a new tab; #anchors scroll within the page.
-function linkProps(href: string) {
-  return href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {};
-}
-
-function PrimaryButton({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      {...linkProps(href)}
-      className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-white transition hover:bg-black active:scale-[0.98]"
-    >
-      {children}
-    </a>
-  );
-}
-
-function SecondaryButton({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      {...linkProps(href)}
-      className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium transition hover:border-ink/30 active:scale-[0.98]"
-    >
-      {children}
-    </a>
-  );
-}
-
 function Arrow() {
   return <span aria-hidden="true">→</span>;
 }
 
-function CallToAction() {
+// The hero's one call to action: scrolls down to the waitlist form.
+function JoinWaitlistButton() {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row">
-      <PrimaryButton href="#waitlist">
-        Join the waitlist <Arrow />
-      </PrimaryButton>
-      <SecondaryButton href={PROTOTYPE_URL}>Try the prototype</SecondaryButton>
-    </div>
+    <a
+      href="#waitlist"
+      className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-ink px-9 py-4 text-lg font-medium text-white shadow-lg shadow-ink/15 transition hover:bg-black active:scale-[0.98]"
+    >
+      Join the waitlist <Arrow />
+    </a>
   );
 }
 
@@ -106,8 +78,8 @@ function Hero() {
           Upload your syllabi and Cohort puts every assignment, lab, quiz and exam on one calendar. Then it helps you find
           someone in your course to study with.
         </p>
-        <div className="mt-8 flex justify-center">
-          <CallToAction />
+        <div className="mt-10 flex justify-center">
+          <JoinWaitlistButton />
         </div>
       </Reveal>
       <Reveal delay={150} className="mt-14 sm:mt-20">
