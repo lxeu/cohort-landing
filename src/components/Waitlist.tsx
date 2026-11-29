@@ -10,20 +10,9 @@ const DISCLOSURE_TEXT = ["Cohort, a UAIS project", MAILING_ADDRESS, CONTACT_EMAI
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// "How did you hear about Cohort?" answers. The values must match the check in supabase/waitlist_003_referral.sql.
-const REFERRAL_OPTIONS = [
-  { value: "reddit", label: "Reddit" },
-  { value: "discord", label: "Discord" },
-  { value: "linkedin", label: "LinkedIn" },
-  { value: "friend", label: "A friend" },
-  { value: "poster", label: "A poster" },
-  { value: "prof", label: "A prof" },
-  { value: "other", label: "Other" },
-];
-
 type Status = "idle" | "loading" | "success" | "error";
 
-// Where the visitor came from, e.g. ?src=campus on the QR code.
+// Where the visitor came from, e.g. ?src=reddit on a shared link or ?src=campus on the QR code.
 function getSource() {
   return new URLSearchParams(window.location.search).get("src")?.trim().slice(0, 50) || "website";
 }
@@ -31,7 +20,6 @@ function getSource() {
 // Email signup for the launch announcement. Styled for the dark closing card.
 export default function Waitlist() {
   const [email, setEmail] = useState("");
-  const [referral, setReferral] = useState("");
   const [consent, setConsent] = useState(false);
   // Set when they press the button without ticking the box; shows the checkbox in red until they tick it.
   const [consentMissing, setConsentMissing] = useState(false);
@@ -56,18 +44,13 @@ export default function Waitlist() {
     }
 
     setStatus("loading");
-    const signup = {
+    const { error } = await supabase.from("waitlist").insert({
       email: cleaned,
       consent: true,
       consent_text: CONSENT_TEXT,
       disclosure_text: DISCLOSURE_TEXT,
       source: getSource(),
-    };
-    let { error } = await supabase.from("waitlist").insert({ ...signup, referral: referral || null });
-    // PGRST204 = the referral column doesn't exist yet (waitlist_003_referral.sql not run). Keep the signup anyway.
-    if (error?.code === "PGRST204") {
-      ({ error } = await supabase.from("waitlist").insert(signup));
-    }
+    });
 
     // 23505 = already on the list. Show the normal success message so the form doesn't reveal who has signed up.
     if (!error || error.code === "23505") {
@@ -117,27 +100,6 @@ export default function Waitlist() {
             {status === "loading" ? "Joining…" : "Join the waitlist"}
           </button>
         </div>
-        <label htmlFor="waitlist-referral" className="sr-only">
-          How did you hear about Cohort?
-        </label>
-        <select
-          id="waitlist-referral"
-          value={referral}
-          onChange={(e) => setReferral(e.target.value)}
-          className={`mt-3 w-full cursor-pointer rounded-lg border border-white/25 bg-white/10 px-4 py-3 text-base outline-none transition focus:border-white/60 sm:text-sm ${
-            referral ? "text-white" : "text-white/40"
-          }`}
-        >
-          {/* Options get dark text because some browsers draw the open list on a white background. */}
-          <option value="" className="text-ink">
-            How did you hear about Cohort? (optional)
-          </option>
-          {REFERRAL_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value} className="text-ink">
-              {option.label}
-            </option>
-          ))}
-        </select>
         <label
           className={`mt-4 flex cursor-pointer items-start gap-3 text-sm transition-colors ${
             consentMissing ? "text-red-on-dark" : "text-white/80"

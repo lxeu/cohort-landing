@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { CONTACT_EMAIL, MAILING_ADDRESS } from "./config";
 
 // Update this whenever the text below changes.
-const LAST_UPDATED = "November 27, 2026";
+const LAST_UPDATED = "November 29, 2026";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           <ul className="list-disc space-y-1 pl-5">
             <li>your email address</li>
             <li>the exact wording you agreed to, and when you agreed</li>
-            <li>where you found us, such as a campus QR code, and how you heard about Cohort if you tell us</li>
+            <li>where you found us, such as a campus QR code</li>
           </ul>
           <p>We don't ask for your name, and this site doesn't use cookies or analytics.</p>
         </Section>
