@@ -12,7 +12,8 @@ export const HAS_DEMO_VIDEO = true;
 // Use the club's address (e.g. a Students' Union mailbox), not a home address.
 export const MAILING_ADDRESS = "University of Alberta, Edmonton, Alberta T6G 2R3, Canada";
 
-// Waitlist progress bar: shows (real signups + WAITLIST_HEAD_START) out of WAITLIST_GOAL, capped at the goal.
+// Waitlist progress box under the hero button: shows (real signups + WAITLIST_HEAD_START) out of WAITLIST_GOAL.
+// Past the goal the bar stays full and the number keeps counting, e.g. 132/100.
 // Needs supabase/waitlist_003_count.sql to have been run; until then the bar stays hidden.
 export const WAITLIST_GOAL = 100;
-export const WAITLIST_HEAD_START = 75;
+export const WAITLIST_HEAD_START = 70;

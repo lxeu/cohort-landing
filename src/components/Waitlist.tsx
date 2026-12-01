@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { CONTACT_EMAIL, MAILING_ADDRESS, WAITLIST_GOAL, WAITLIST_HEAD_START } from "../config";
+import { useRef, useState, type FormEvent } from "react";
+import { CONTACT_EMAIL, MAILING_ADDRESS } from "../config";
 import { supabase } from "../lib/supabase";
+import { refreshSignupCount } from "../lib/waitlistCount";
 
 // Saved with every signup as proof of what the person agreed to (CASL), so it must match the checkbox label exactly.
 const CONSENT_TEXT = "Email me when Cohort launches. Unsubscribe anytime.";
@@ -17,46 +18,6 @@ function getSource() {
   return new URLSearchParams(window.location.search).get("src")?.trim().slice(0, 50) || "website";
 }
 
-// Number of real signups, from the waitlist_count() database function. null if it can't be read (e.g. not set up yet).
-async function fetchSignupCount() {
-  if (!supabase) return null;
-  const { data, error } = await supabase.rpc("waitlist_count");
-  return error || typeof data !== "number" ? null : data;
-}
-
-// "82 / 100" bar above the form. Hidden until the count loads, and if it never does.
-function WaitlistProgress({ signups }: { signups: number | null }) {
-  if (signups === null) return null;
-  const shown = Math.min(signups + WAITLIST_HEAD_START, WAITLIST_GOAL);
-  const percent = (shown / WAITLIST_GOAL) * 100;
-
-  return (
-    <div className="mb-6 text-left">
-      <div className="mb-2 flex items-baseline justify-between text-sm">
-        <span id="waitlist-progress-label" className="font-medium text-white/80">
-          Waitlist
-        </span>
-        <span className="tabular-nums text-white/60">
-          <span className="font-medium text-white">{shown}</span> / {WAITLIST_GOAL}
-        </span>
-      </div>
-      <div
-        role="progressbar"
-        aria-labelledby="waitlist-progress-label"
-        aria-valuemin={0}
-        aria-valuemax={WAITLIST_GOAL}
-        aria-valuenow={shown}
-        className="h-2 overflow-hidden rounded-full bg-white/15"
-      >
-        <div
-          className="h-full rounded-full bg-accent transition-[width] duration-700 ease-out motion-reduce:transition-none"
-          style={{ width: `${percent}%` }}
-        />
-      </div>
-    </div>
-  );
-}
-
 // Email signup for the launch announcement. Styled for the dark closing card.
 export default function Waitlist() {
   const [email, setEmail] = useState("");
@@ -66,17 +27,6 @@ export default function Waitlist() {
   const consentRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const [signups, setSignups] = useState<number | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchSignupCount().then((n) => {
-      if (!cancelled) setSignups(n);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -107,7 +57,7 @@ export default function Waitlist() {
     if (!error || error.code === "23505") {
       setStatus("success");
       // Re-read rather than add 1, so a repeat signup doesn't move the bar.
-      fetchSignupCount().then((n) => n !== null && setSignups(n));
+      refreshSignupCount();
     } else {
       setStatus("error");
       setError("Something went wrong. Please try again.");
@@ -183,12 +133,7 @@ export default function Waitlist() {
     );
   }
 
-  return (
-    <div className="mx-auto max-w-md">
-      <WaitlistProgress signups={signups} />
-      {body}
-    </div>
-  );
+  return <div className="mx-auto max-w-md">{body}</div>;
 }
 
 // Who's asking and how to reach them. Must stay in the same card as the form, so it's part of the consent request.

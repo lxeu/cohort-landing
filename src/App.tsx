@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Reveal from "./components/Reveal";
 import Waitlist, { WaitlistSmallPrint } from "./components/Waitlist";
+import WaitlistProgress from "./components/WaitlistProgress";
 import { CONTACT_EMAIL, HAS_DEMO_VIDEO, PROTOTYPE_URL } from "./config";
 
 function Logo() {
@@ -80,6 +81,9 @@ function Hero() {
         </p>
         <div className="mt-10 flex justify-center">
           <JoinWaitlistButton />
+        </div>
+        <div className="mt-6">
+          <WaitlistProgress />
         </div>
       </Reveal>
       <Reveal delay={150} className="mt-14 sm:mt-20">
