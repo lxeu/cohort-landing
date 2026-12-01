@@ -11,3 +11,8 @@ export const HAS_DEMO_VIDEO = true;
 // CASL requires a mailing address wherever you ask for email consent and in every email you send.
 // Use the club's address (e.g. a Students' Union mailbox), not a home address.
 export const MAILING_ADDRESS = "University of Alberta, Edmonton, Alberta T6G 2R3, Canada";
+
+// Waitlist progress bar: shows (real signups + WAITLIST_HEAD_START) out of WAITLIST_GOAL, capped at the goal.
+// Needs supabase/waitlist_003_count.sql to have been run; until then the bar stays hidden.
+export const WAITLIST_GOAL = 100;
+export const WAITLIST_HEAD_START = 75;
