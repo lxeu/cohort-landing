@@ -82,7 +82,7 @@ function Hero() {
         <div className="mt-10 flex justify-center">
           <JoinWaitlistButton />
         </div>
-        <div className="mt-6">
+        <div className="mt-5">
           <WaitlistProgress />
         </div>
       </Reveal>

@@ -41,25 +41,25 @@ body {
   transform: none;
 }
 
-/* Waitlist progress box under the hero button: soft glow, a light sweep, and a few rising sparks. */
+/* Waitlist progress card under the hero button: soft glow, a light sweep, and a few rising sparks. */
 .waitlist-progress-in {
   animation: waitlist-in 0.6s ease both;
 }
 .waitlist-fill {
-  box-shadow: 0 0 14px rgba(47, 158, 107, 0.55);
+  box-shadow: 0 0 10px rgba(47, 158, 107, 0.35);
 }
 .waitlist-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
   animation: waitlist-shimmer 2.8s ease-in-out infinite;
 }
 .waitlist-particle {
   opacity: 0;
-  box-shadow: 0 0 6px rgba(47, 158, 107, 0.9);
+  box-shadow: 0 0 4px rgba(47, 158, 107, 0.6);
   animation: waitlist-rise 3s ease-out infinite;
 }
 .waitlist-tip {
   transform: translate(50%, -50%);
-  box-shadow: 0 0 10px 2px rgba(47, 158, 107, 0.8);
+  box-shadow: 0 0 0 0 rgba(47, 158, 107, 0.45);
   animation: waitlist-pulse 1.8s ease-in-out infinite;
 }
 .waitlist-live-dot {
@@ -93,8 +93,11 @@ body {
   }
 }
 @keyframes waitlist-pulse {
-  50% {
-    box-shadow: 0 0 16px 5px rgba(47, 158, 107, 0.9);
+  70% {
+    box-shadow: 0 0 0 6px rgba(47, 158, 107, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 158, 107, 0);
   }
 }
 @keyframes waitlist-blink {
