@@ -13,7 +13,7 @@ export const HAS_DEMO_VIDEO = true;
 export const MAILING_ADDRESS = "University of Alberta, Edmonton, Alberta T6G 2R3, Canada";
 
 // Waitlist progress box under the hero button: shows (real signups + WAITLIST_HEAD_START) out of WAITLIST_GOAL.
-// Past the goal the bar stays full and the number keeps counting, e.g. 132/100.
+// Past the goal the bar stays full and the number keeps counting, e.g. 232/200.
 // Needs supabase/waitlist_003_count.sql to have been run; until then the bar stays hidden.
-export const WAITLIST_GOAL = 100;
+export const WAITLIST_GOAL = 200;
 export const WAITLIST_HEAD_START = 70;
